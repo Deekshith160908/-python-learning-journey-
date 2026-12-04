@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>GreenHorizon NPK Calculator</title></head>
+<body style="font-family:sans-serif; text-align:center; padding:20px;">
+<h1>🌾 GreenHorizon NPK Calculator</h1>
+<p>Select Crop:</p>
+<select id="crop">
+  <option value="corn">Corn</option>
+  <option value="tomato">Tomato</option>
+</select>
+<br><br>
+<input id="area" type="number" value="2" placeholder="Acres"> acres
+<br><br>
+<button onclick="calc()" style="padding:10px 20px; background:green; color:white; border:none;">Calculate</button>
+<h3 id="result"></h3>
+<script>
+function calc(){
+  let crop = document.getElementById("crop").value;
+  let area = document.getElementById("area").value;
+  let N,P,K;
+  if(crop=="corn"){ N=60*area; P=30*area; K=30*area; }
+  else{ N=50*area; P=40*area; K=40*area; }
+  document.getElementById("result").innerHTML = "N: "+N+" kg | P: "+P+" kg | K: "+K+" kg<br>Buy Urea: "+(N*2.17).toFixed(1)+" kg";
+}
+</script>
+</body>
+</html>
